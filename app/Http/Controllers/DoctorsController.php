@@ -24,7 +24,7 @@ class DoctorsController extends Controller
             $data["age"] = 18;
         }  
         Doctor::create($data);
-        return redirect()->route('doctors.index');
+        return redirect()->route('doctors.index')->with('success','تم اضافة الدكتور بنجاح');
     }
 
     public function index(){
@@ -35,7 +35,7 @@ class DoctorsController extends Controller
     public function destroy($id){
         Doctor::find($id)->delete();
 
-       return redirect()->route('doctors.index');
+       return redirect()->route('doctors.index')->with('success','تم حذف الدكتور بنجاح');
     }
 
     public function edit($id){

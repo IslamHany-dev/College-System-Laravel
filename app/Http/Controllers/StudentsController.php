@@ -43,7 +43,7 @@ class StudentsController extends Controller
             $data["age"] = 18;
         }  
         Student::create($data);
-        return redirect()->route('students.index');    
+        return redirect()->route('students.index')->with('success','تم اضافة الطالب بنجاح');    
     }
 
     /**
@@ -87,6 +87,6 @@ class StudentsController extends Controller
     public function destroy(string $id)
     {
         Student::find($id)->delete();
-        return redirect()->route('students.index');    
+        return redirect()->route('students.index')->with('success','تم حذف الطالب بنجاح');    
     }
 }

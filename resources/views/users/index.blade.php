@@ -36,7 +36,7 @@
                                                
                         <td class="d-flex float-left">
                             @if (auth()->user()->role == 'admin')
-                                <form action="{{route('users.destroy',$user['id'])}}" method="POST">
+                                <form action="{{route('users.destroy',$user['id'])}}" method="POST" onsubmit="return confirm('هل أنت متأكد من الحذف؟');">
                                     @csrf
                                     @method("DELETE")
                                     <button class="btn btn-danger mx-1 ">Delete</button>

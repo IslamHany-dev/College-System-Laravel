@@ -36,7 +36,7 @@ class CoursesController extends Controller
         ]);    
         
         course::create($data);
-        return redirect()->route('courses.index');
+        return redirect()->route('courses.index')->with('success','تم اضافة الكورس بنجاح');
     }
 
     /**
@@ -79,6 +79,6 @@ class CoursesController extends Controller
     {
         Course::find($id)->delete();
 
-       return redirect()->route('courses.index');
+       return redirect()->route('courses.index')->with('success','تم حذف الكورس بنجاح');;
     }
 }

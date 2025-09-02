@@ -1,5 +1,10 @@
 <x-guest-layout>
     <!-- Session Status -->
+    @if(session('error'))
+        <div class="mb-4 p-4 rounded-lg bg-red-600 text-white font-bold shadow-lg">
+            {{ session('error') }}
+        </div>
+    @endif
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
     <form method="POST" action="{{ route('login') }}">

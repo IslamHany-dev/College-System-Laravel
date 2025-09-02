@@ -77,18 +77,34 @@
     <div class="app-wrapper">
       <!--begin::Header-->
       <nav class="app-header navbar navbar-expand bg-body mb-0 navbar-dark"
-           style="background: linear-gradient(to right, #1f67d2, #1976d2, #42a5f5); 
-                  box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+           style="background: linear-gradient(to right, #1f67d2, #1976d2, #42a5f5);box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
 
-      @include("shared.nav")
-    </nav>
-      <!--end::Header-->
+           @include("shared.nav")
+      </nav>          
+      
       <!--begin::Sidebar-->
-      @include("shared.sidebar")
+      <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark" 
+              style="background: linear-gradient(to bottom, #0d47a1, #1976d2, #42a5f5)!important;">
+           @include("shared.sidebar")
+      </aside>
       <!--end::Sidebar-->
+      
       <!--begin::App Main-->
       <main class="app-main" style="padding-bottom: 100px !important;">
         <div class="app-content p-0 m-0"> 
+          @if(session('success'))
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+              {{ session('success') }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+         @endif
+
+         @if(session('error'))
+          <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            {{ session('error') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+         @endif
           @yield("content")         
         </div>
       </main>

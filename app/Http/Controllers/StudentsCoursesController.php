@@ -39,7 +39,7 @@ class StudentsCoursesController extends Controller
         "course_id"=>"required"
         ]);
         StudentCourse::create($data);
-        return redirect()->route('students_courses.index');    
+        return redirect()->route('students_courses.index')->with('success','تم اضافة الحجز بنجاح');    
     }
 
     /**
@@ -84,6 +84,6 @@ class StudentsCoursesController extends Controller
     {
         $studentCourse = StudentCourse::find($id);
         $studentCourse->delete();
-        return redirect()->route('students_courses.index');
+        return redirect()->route('students_courses.index')->with('success','تم حذف الحجز بنجاح');
     }
 }

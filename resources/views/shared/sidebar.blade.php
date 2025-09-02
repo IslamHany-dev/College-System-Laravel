@@ -1,7 +1,4 @@
- <!--begin::Sidebar-->
- <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark" 
- style="background: linear-gradient(to bottom, #0d47a1, #1976d2, #42a5f5)!important;">
-  <!--begin::Sidebar Brand-->
+<!--begin::Sidebar Brand-->
   <div class="sidebar-brand">
     <!--begin::Brand Link-->
     <a href="{{route('home')}}" class="brand-link">
@@ -233,5 +230,5 @@
     </nav>
   </div>
   <!--end::Sidebar Wrapper-->
-</aside>
+
 <!--end::Sidebar-->

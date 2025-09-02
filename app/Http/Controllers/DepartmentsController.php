@@ -35,7 +35,7 @@ class DepartmentsController extends Controller
         ]);
         
         Department::create($data);
-        return redirect()->route('departments.index');
+        return redirect()->route('departments.index')->with('success','تم اضافة القسم بنجاح');;
     }
 
     /**
@@ -77,6 +77,6 @@ class DepartmentsController extends Controller
     {
         $department = Department::findOrFail($id);
          $department->delete();
-         return redirect()->route('departments.index'); 
+         return redirect()->route('departments.index')->with('success','تم حذف القسم بنجاح');; 
     }
 }

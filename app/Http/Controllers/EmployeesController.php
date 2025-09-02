@@ -41,7 +41,7 @@ class EmployeesController extends Controller
         ]);
         
         Employee::create($data);
-        return redirect()->route('employees.index');
+        return redirect()->route('employees.index')->with('success','تم اضافة الموظف بنجاح');
     }
 
     /**
@@ -85,6 +85,6 @@ class EmployeesController extends Controller
     {
         $employee = Employee::findOrFail($id);
          $employee->delete();
-         return redirect()->route('employees.index'); 
+         return redirect()->route('employees.index')->with('success','تم حذف الموظف بنجاح'); 
     }
 }

@@ -46,7 +46,7 @@ class UsersController extends Controller
 
         $data['password'] = Hash::make($data['password']);
         User::create($data);
-        return redirect()->route("users.index");
+        return redirect()->route("users.index")->with('success','تم اضافة المستخدم بنجاح');
     }
 
     /**
@@ -92,6 +92,6 @@ class UsersController extends Controller
     {
         $user = User::findOrFail($id);
         $user->delete();
-        return redirect()->route("users.index");
+        return redirect()->route("users.index")->with('success','تم حذف المستخدم بنجاح');
     }
 }
